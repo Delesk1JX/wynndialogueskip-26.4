@@ -12,6 +12,7 @@ import com.wynntils.mc.event.TickEvent;
 import com.wynntils.models.worlds.event.WorldStateEvent;
 import com.wynntils.utils.mc.McUtils;
 import com.wynntils.utils.type.IterationDecision;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.FontDescription;
@@ -203,7 +204,7 @@ public final class DialogueSkipHandler implements DialogueStateTracker.DialogueT
 
         if (isPlayerPressingSkip(player)) return false;
 
-        KeyMapping.click(resolvedSkipKey.key);
+        KeyMapping.click(KeyMappingHelper.getBoundKeyOf(resolvedSkipKey));
         return true;
     }
 
@@ -231,7 +232,7 @@ public final class DialogueSkipHandler implements DialogueStateTracker.DialogueT
 
         if (isPlayerPressingSkip(player)) return true;
 
-        KeyMapping.set(resolvedSkipKey.key, true);
+        KeyMapping.set(KeyMappingHelper.getBoundKeyOf(resolvedSkipKey), true);
         syntheticSkipDown = true;
         return true;
     }
@@ -250,7 +251,7 @@ public final class DialogueSkipHandler implements DialogueStateTracker.DialogueT
                 sendShift(player, false);
             }
         } else if (resolvedSkipKey != null && !isPlayerPressingSkip(player)) {
-            KeyMapping.set(resolvedSkipKey.key, false);
+            KeyMapping.set(KeyMappingHelper.getBoundKeyOf(resolvedSkipKey), false);
         }
 
         syntheticSkipDown = false;

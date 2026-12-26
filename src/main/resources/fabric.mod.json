@@ -31,10 +31,10 @@
     "minecraft": ">=26.4 <26.5",
     "java": ">=25",
     "fabric-api": "*",
-    "cloth-config": "*"
+    "cloth-config": "*",
+    "wynntils": "*"
   },
   "suggests": {
-    "modmenu": "*",
-    "wynntils": "*"
+    "modmenu": "*"
   }
 }
